@@ -1,10 +1,14 @@
-# Playwright Parabank E2E (Senior Framework)
+# Playwright ParaBank Automation Framework
+
+Playwright + TypeScript automation framework for ParaBank (Parasoft) using Page Object Model (POM), tags, and storageState authentication.
+
+## Tech
+- Playwright (TypeScript)
+- POM architecture
+- globalSetup + storageState
+- Tagged suites: @smoke, @e2e, @negative
 
 ## Setup
-1) Install deps:
 ```bash
-npm i
-npx playwright install
-
-
-# we ignore storage because it contains login session
+npm install
+cp .env.example .env

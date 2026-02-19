@@ -8,6 +8,18 @@ export const byLabel = (page: Page, label: RegExp | string): Locator => page.get
 
 // Safe click helper when element might be offscreen
 export async function safeClick(locator: Locator) {
-  await locator.scrollIntoViewIfNeeded();
-  await locator.click();
+  try {
+    await locator.waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
+    await locator.waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});
+    await locator.scrollIntoViewIfNeeded({ timeout: 3000 });
+    await locator.click();
+  } catch (e) {
+    // Fallback: attempt DOM scroll then click; finally force-click if needed
+    try {
+      await locator.evaluate((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'center' }));
+      await locator.click();
+    } catch {
+      await locator.click({ force: true });
+    }
+  }
 }

@@ -6,8 +6,11 @@
   "scripts": {
     "test": "playwright test",
     "test:smoke": "playwright test tests/smoke",
+    "test:negative": "playwright test tests/negative",
     "test:e2e": "playwright test tests/e2e",
+    "test:all": "playwright test",
     "test:ui": "playwright test --ui",
+    "test:regression": "playwright test --grep-invert @negative" ,
     "report": "playwright show-report",
     "codegen": "playwright codegen"
   },
